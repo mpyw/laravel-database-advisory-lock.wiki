@@ -1,4 +1,4 @@
-# Exclusive Mutator Pattern
+# RAII Mutator Pattern
 
 When you are afraid to organize all into `withLocking()` callback argument, whereas using `lockOrFail()` instead makes it difficult to control the lock lifecycle...  
 In that case, you can keep locking only as long as the class instance is alive, and release it when it is destructed.
