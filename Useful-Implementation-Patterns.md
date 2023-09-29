@@ -1,5 +1,8 @@
 # Exclusive Mutator Pattern
 
+When you are afraid to organize all into `withLocking()` callback argument, whereas using `lockOrFail()` instead makes it difficult to control the lock lifecycle...  
+In that case, you can keep locking only as long as the class instance is alive, and release it when it is destructed.
+
 ```php
 <?php
 
@@ -21,7 +24,7 @@ class BatchExecutor
         private readonly ConnetcionInterface $db,
     ) {
         try {
-            // Keep locking as long as the instance exists.
+            // Keep locking as long as the instance is alive.
             $this->lock = $this->db->forSession()->lockOrFail(self::class);
         } catch (DatabaseLockFailedException $e) {
             // If necessary, wrap exceptions thrown by the library with your own domain-level exceptions.
