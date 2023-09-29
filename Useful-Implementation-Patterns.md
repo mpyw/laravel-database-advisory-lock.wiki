@@ -21,14 +21,17 @@ class BatchExecutor
         private readonly ConnetcionInterface $db,
     ) {
         try {
+            // Keep locking as long as the instance exists.
             $this->lock = $this->db->forSession()->lockOrFail(self::class);
         } catch (DatabaseLockFailedException $e) {
+            // If necessary, wrap exceptions thrown by the library with your own domain-level exceptions.
             throw new LockFailedException($e->getMessage(), previous: $e);
         }
     }
 
     public function __destruct()
     {
+        // The lock is released automatically on SessionLock::__destruct(), but written here for clarity.
         $this->lock->release();
     }
 
