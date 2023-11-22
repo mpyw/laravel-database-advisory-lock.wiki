@@ -23,6 +23,10 @@ class BatchExecutor
     public function __construct(
         private readonly ConnetcionInterface $db,
     ) {
+        if ($this->⁠db->⁠transactionLevel() > 0) {
+            throw new LogicException("Don't use transactions outside of this logic.");
+        }
+
         try {
             // Keep locking as long as the instance is alive.
             $this->lock = $this->db->forSession()->lockOrFail(self::class);
